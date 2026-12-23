@@ -1,0 +1,6 @@
+env_id: FrozenLake-v1
+env_kwargs: {is_slippery: true}
+env_description: frozenlake
+policy: tabular
+horizon: 100
+target_return: 1.0

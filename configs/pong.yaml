@@ -1,0 +1,4 @@
+env_id: Pong-v0
+env_description: pong
+target_return: 3
+search_step_size: 1.0

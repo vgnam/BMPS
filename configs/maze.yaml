@@ -1,0 +1,5 @@
+env_id: maze-sample-3x3-v0
+env_description: maze
+policy: tabular
+horizon: 100
+target_return: 1.0

@@ -1,0 +1,6 @@
+env_id: Swimmer-v5
+env_description: swimmer
+target_return: 250
+policy: mlp
+hidden_sizes: [8, 8]
+latent_dim: 32

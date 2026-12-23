@@ -1,0 +1,8 @@
+gymnasium[box2d,mujoco]>=1.2
+jinja2
+litellm
+numpy
+pillow
+pygame
+python-dotenv
+pyyaml

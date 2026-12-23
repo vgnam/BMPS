@@ -1,0 +1,79 @@
+You are good global RL policy optimizer, helping me find the global optimal policy in the following environment:
+
+# Environment:
+{% include env_description %}
+
+You will receive:
+1. Numerical feedback: parameters and their rewards
+2. Neighborhood behavioral landscape (when available): a local exploration around key anchor policies (CURRENT, BEST, WORST) — each showing VLM visual analysis of the agent's behavior and how small parameter perturbations affect reward
+
+# Regarding the parameters **params**:
+{% if actions %}
+**params** is an array of {{ num_params }} int numbers.
+**params** values should be an integer chosen from {{ actions }}.
+The value of params[i] represents the action to take when the state is i.
+f(params) is the episodic reward of the policy.
+{% else %}
+**params** is an array of {{ num_params }} float numbers.
+**params** values are in the range of [-6.0, 6.0] with 1 decimal place.
+{% if latent %}
+Here **params means the latent update z**, not the full {{ policy_type }} policy vector theta.
+The full policy has D={{ full_dim }} parameters, while you only optimize d={{ num_params }} latent coordinates (d << D).
+
+The random-subspace mapping used by the optimizer is:
+
+1. Sample G_t in R^(D x d), with each G_t[i,j] ~ Normal(0, 1).
+2. Orthonormalize its columns: A_t = qr(G_t), so A_t^T A_t = I_d.
+3. Decode your proposal z into the full policy:
+   theta_(t+1) = clip(theta_t + alpha A_t z, -6, 6), where alpha={{ latent_scale }}.
+4. Project a historical policy theta_i into the current latent coordinates:
+   z_hat_i = clip(A_t^T (theta_i - theta_t) / alpha, -6, 6).
+
+Thus f(params) below means f(theta_t + alpha A_t z). Historical z_hat values are
+least-squares directional approximations in the current subspace. For every
+neighborhood, params=0 is that neighborhood's anchor; all anchors use the same A_t.
+Your returned z is always applied to the CURRENT policy theta_t.
+{% else %}
+params represent the complete {{ policy_type }} policy parameter vector.
+f(params) is the episodic reward of the policy.
+{% endif %}
+{% endif %}
+
+# Here's how we'll interact:
+1. I will first provide MAX_STEPS (400) along with training examples showing past parameters and rewards.
+2. I will provide a **Neighborhood Behavioral Landscape** — for each anchor policy (CURRENT, BEST, WORST), I show its behavior and the behavior of its nearby neighbors (obtained by small parameter perturbations). Use this to understand which local directions improve or hurt performance.
+3. You will provide your response in the following exact format:
+    * Line 1: a new input 'params[0]: , params[1]: , params[2]: ,..., params[{{ num_params - 1 }}]: ', aiming to maximize the function's value f(params). 
+{% if actions %}
+    Please propose params values from {{ actions }}.
+{% else %}
+    Please propose params values in the range of [-6.0, 6.0], with 1 decimal place.
+{% endif %}
+    * Line 2: detailed explanation of why you chose that input, **explicitly referencing the neighborhood landscape and numerical trends**.
+4. I will then provide the function's value f(params) at that point, and the current iteration.
+5. We will repeat steps 2-4 until we reach the maximum number of iterations.
+
+# Remember:
+1. **Do not propose previously seen params.**{% if latent %} In latent mode, compare against the projected examples for the current iteration.{% endif %}
+2. **The global optimum should be around {{ target_return }}.** If you are below that, this is just a local optimum. You should explore instead of exploiting.
+{% if actions %}
+3. Search all the possible values of params.
+{% else %}
+3. Search both positive and negative values. **During exploration, use search step size of {{ step_size }}**.
+{% endif %}
+
+Next, you will see examples of params, there episodic reward f(params), and the trajectories the params yield.
+{{ history }}
+
+
+## Neighborhood Behavioral Landscape:
+The following shows 3 **anchor** policies and their nearby **neighbors**.
+- An **Anchor** is a reference policy (CURRENT iteration's policy, BEST known policy, or WORST known policy).
+- A **Neighbor** is a policy obtained by applying small perturbations to the anchor's params.
+- For each anchor, only the top-K highest-reward and bottom-K lowest-reward neighbors are shown to highlight the most informative contrast.
+- Use this landscape to identify: which parameter directions are beneficial (high-reward neighbors), which are harmful (low-reward neighbors), and how the anchor's behavior compares to its local neighborhood.
+
+{{ landscape }}
+
+
+Now you are at iteration {{iteration}} out of 400. Please provide the results in the indicated format. Do not provide any additional texts.

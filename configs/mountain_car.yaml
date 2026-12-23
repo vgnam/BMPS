@@ -1,0 +1,4 @@
+env_id: MountainCar-v0
+env_description: mountaincar
+target_return: -120
+search_step_size: 1.0

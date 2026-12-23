@@ -1,0 +1,3 @@
+env_id: InvertedDoublePendulum-v5
+env_description: inverteddoublependulum
+target_return: 10000

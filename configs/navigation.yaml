@@ -1,0 +1,4 @@
+env_id: gym_navigation:NavigationTrack-v0
+env_description: nav
+target_return: 2500
+search_step_size: 1.0

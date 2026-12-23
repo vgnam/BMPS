@@ -1,0 +1,3 @@
+env_id: Walker2d-v5
+env_description: walker2d
+target_return: 7000

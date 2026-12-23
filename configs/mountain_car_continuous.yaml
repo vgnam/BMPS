@@ -1,0 +1,4 @@
+env_id: MountainCarContinuous-v0
+env_description: mountaincarcontinuous
+target_return: 90
+search_step_size: 1.0

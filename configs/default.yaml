@@ -1,0 +1,50 @@
+# Settings shared by all experiments. The other files in this folder set the
+# task; any key can also be overridden on the command line.
+
+# Method: props, props_plus or bmps
+method: bmps
+num_iterations: 400
+max_env_steps: 8000000    # Includes warm-up, neighborhood and evaluation rollouts
+max_total_tokens: null    # Optional budget for LLM and VLM tokens together
+num_warmup_policies: 20   # Random policies, one rollout each
+num_eval_rollouts: 20     # Rollouts per proposed policy
+
+# Models (LiteLLM names). Without a key or base here, LiteLLM reads the
+# provider's environment variables, e.g. NVIDIA_NIM_API_KEY.
+llm_model: nvidia_nim/openai/gpt-oss-120b
+llm_temperature: 1.0
+llm_api_key: null
+llm_api_base: null
+vlm_model: nvidia_nim/google/gemma-3-27b-it
+vlm_temperature: 0.7
+vlm_api_key: null
+vlm_api_base: null
+vlm_max_workers: 4        # Concurrent VLM calls
+
+# Behavioral landscape (BMPS)
+use_vlm: true             # false: ablation without VLM descriptions
+num_neighbors: 5          # Neighbors per anchor policy
+poisson_rate: 2.0         # Mean number of steps per coordinate
+neighbor_step: 0.1        # Size of one step
+frame_sample_period: 50   # Environment steps between two frames
+
+# Task
+env_id: null
+env_kwargs: null
+env_description: null     # File name in bmps/prompts/env_descriptions
+horizon: 1000             # Maximum environment steps per rollout
+target_return: null       # Target stated in the prompt
+search_step_size: 0.1     # Exploration step size suggested in the prompt
+
+# Policy: linear, tabular or mlp
+policy: linear
+hidden_sizes: null
+latent_dim: null          # Search in a random subspace of this dimension
+latent_scale: 0.25
+latent_seed: 42
+latent_refresh_interval: 20
+
+# Run
+run_name: null            # Defaults to the config file name
+log_dir: logs
+seed: null

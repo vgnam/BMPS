@@ -1,0 +1,3 @@
+env_id: Reacher-v5
+env_description: reacher
+target_return: -5

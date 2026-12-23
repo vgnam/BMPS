@@ -1,0 +1,6 @@
+env_id: CliffWalking-v1
+env_kwargs: {is_slippery: true}
+env_description: cliffwalking
+policy: tabular
+horizon: 100
+target_return: -15

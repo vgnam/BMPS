@@ -1,0 +1,4 @@
+env_id: InvertedPendulum-v4
+env_description: invertedpendulum
+target_return: 1000
+search_step_size: 1.0
